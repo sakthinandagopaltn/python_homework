@@ -2,7 +2,7 @@ import pandas as pd
 import sqlalchemy as sa
 import sqlite3
 import os
-db_path = "./db/lesson.db"
+db_path = "../db/lesson.db"
 
 if os.path.exists(db_path):
     answer = input("The database exists.  Do you want to recreate it (y/n)?")
@@ -10,8 +10,8 @@ if os.path.exists(db_path):
         exit(0)
     os.remove(db_path)
 
-with sqlite3.connect("./db/lesson.db",isolation_level='IMMEDIATE') as conn:    
-    conn = sqlite3.connect("./db/lesson.db",isolation_level='IMMEDIATE')
+with sqlite3.connect("../db/lesson.db",isolation_level='IMMEDIATE') as conn:    
+    conn = sqlite3.connect("../db/lesson.db",isolation_level='IMMEDIATE')
     conn.execute("PRAGMA foreign_keys = 1")
     cursor = conn.cursor()
     # customer_name,contact,street,city,country,postal_code,phone
@@ -65,13 +65,13 @@ with sqlite3.connect("./db/lesson.db",isolation_level='IMMEDIATE') as conn:
     """)
  
 # Create a database engine
-engine = sa.create_engine('sqlite:///db/lesson.db')
+engine = sa.create_engine(f"sqlite:///{db_path}")
 
 tables = ["customers", "employees", 
           "products", "orders", "line_items"]
 
 for table in tables:
     t_name = table.lower()
-    csv_file = "./csv/" + table + ".csv"
+    csv_file = "../csv/" + table + ".csv"
     data = pd.read_csv(csv_file, sep=',')
     data.to_sql(t_name, engine, if_exists='append', index=False)
