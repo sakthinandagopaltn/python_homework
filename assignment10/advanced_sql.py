@@ -2,6 +2,7 @@ import sqlite3
 
 # Connect to a new SQLite database
 with  sqlite3.connect("./db/lesson.db") as conn:  
+    conn.execute("PRAGMA foreign_keys = 1")
     print("Database connected successfully.")
     cursor = conn.cursor()
 
